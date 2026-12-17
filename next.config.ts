@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  images: {
+    qualities: [75, 90],
+    formats: ["image/avif", "image/webp"],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +12,10 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    // a régi oldalon nem volt külön oldaluk, de linkelve voltak
+    return [{ source: "/hirlevel-feliratkozas", destination: "/kapcsolat", permanent: true }];
   },
 };
 
